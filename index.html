@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Rush</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>Arcade Rush</h1>
+            <div class="score-board">
+                <span id="score">Score: 0</span>
+            </div>
+        </header>
+
+        <main id="game-area">
+            <div class="road">
+                </div>
+            <div id="game-overlay" class="game-overlay hidden">
+                <h2>Game Over</h2>
+                <p id="final-score">Your Score: 0</p>
+            </div>
+        </main>
+
+        <footer class="controls">
+            <button id="start-btn" class="control-btn">Start Game</button>
+            <button id="restart-btn" class="control-btn" disabled>Restart</button>
+        </footer>
+    </div>
+
+    <audio id="game-sound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b6c2b7b.mp3"></audio>
+        <audio id="fireworks-sound" src="./fireworks-29629.mp3"></audio>
+        <audio id="car-move-sound" src="./car-passing-and-birds-chirping-in-the-background-94401.mp3"></audio>
+    <script src="game.js"></script>
+</body>
+</html>

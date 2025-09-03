@@ -1,0 +1,231 @@
+.fireworks div {
+    pointer-events: none;
+}
+@keyframes firework-burst {
+    0% { transform: scale(0.2); opacity: 0.8; }
+    80% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+:root {
+    --primary-color: #4CAF50; /* A vibrant green for accents */
+    --secondary-color: #333;
+    --background-color: #121212;
+    --text-color: #E0E0E0;
+    --border-radius: 8px;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--secondary-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px var(--shadow-color);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.game-header {
+    text-align: center;
+}
+
+.game-header h1 {
+    font-size: 2.5em;
+    margin: 0 0 10px;
+    color: var(--primary-color);
+}
+
+.score-board {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #fff;
+}
+
+#game-area {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    margin: 0 auto;
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background-color: #222;
+}
+
+.road {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        #222 0%,
+        #222 90%,
+        #444 90%,
+        #444 100%
+    );
+    z-index: 1;
+}
+
+.road::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(
+        to bottom,
+        #E0E0E0 0px,
+        #E0E0E0 20px,
+        transparent 20px,
+        transparent 40px
+    );
+    animation: road-lines 1.5s linear infinite;
+}
+
+.car {
+    position: absolute;
+    width: 44px;
+    height: 70px;
+    left: 128px;
+    bottom: 10px;
+    z-index: 10;
+    background: linear-gradient(180deg, #3498db 60%, #fff 100%);
+    border-radius: 10px 10px 12px 12px;
+    box-shadow: 0 2px 12px #000a;
+    border: 2px solid #2c3e50;
+}
+
+.car::before, .car::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+}
+
+.car::before {
+    left: 8px;
+    top: 8px;
+    width: 28px;
+    height: 18px;
+    background: #2c3e50;
+    border-radius: 6px 6px 10px 10px;
+    opacity: 0.7;
+}
+
+.car::after {
+    left: 12px;
+    bottom: 4px;
+    width: 20px;
+    height: 8px;
+    background: #7f8c8d;
+    border-radius: 4px;
+}
+
+.coin {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: gold;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ffd700;
+    z-index: 5;
+    animation: coin-spin 1s infinite linear;
+}
+
+@keyframes coin-spin {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+@keyframes road-lines {
+    from { background-position-y: 0; }
+    to { background-position-y: 80px; }
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.control-btn {
+    padding: 12px 24px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--primary-color);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn:hover:not(:disabled) {
+    background-color: #43a047;
+    transform: translateY(-2px);
+}
+
+.control-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.control-btn:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+}
+
+/* Game Overlay for Game Over screen */
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    z-index: 20;
+    transition: opacity 0.5s ease;
+}
+
+.game-overlay h2 {
+    font-size: 3em;
+    margin: 0;
+    color: #E74C3C; /* A striking red for "Game Over" */
+    text-transform: uppercase;
+}
+
+.game-overlay p {
+    font-size: 1.5em;
+    margin: 10px 0;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+}
